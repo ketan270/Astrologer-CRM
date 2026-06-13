@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Astrologer CRM</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header>
+    <h1>🔭 Astrologer CRM</h1>
+    <nav>
+      <button onclick="showSection('clients')">Clients</button>
+      <button onclick="showSection('add-client')">Add Client</button>
+      <button onclick="showSection('consultations')">Consultations</button>
+      <button onclick="showSection('add-consultation')">Add Consultation</button>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- Clients List -->
+    <section id="clients">
+      <h2>All Clients</h2>
+      <input type="text" id="search-input" placeholder="Search by name..." oninput="renderClients()" />
+      <table id="client-table">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>DOB</th>
+            <th>Phone</th>
+            <th>Zodiac</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="client-tbody"></tbody>
+      </table>
+      <p id="no-clients" style="display:none;">No clients found.</p>
+    </section>
+
+    <!-- Add Client -->
+    <section id="add-client" style="display:none;">
+      <h2>Add New Client</h2>
+      <form id="client-form">
+        <label>Name:<br/><input type="text" id="c-name" required /></label>
+        <label>Date of Birth:<br/><input type="date" id="c-dob" required /></label>
+        <label>Phone:<br/><input type="tel" id="c-phone" /></label>
+        <label>Zodiac Sign:<br/>
+          <select id="c-zodiac">
+            <option value="">-- Select --</option>
+            <option>Aries</option><option>Taurus</option><option>Gemini</option>
+            <option>Cancer</option><option>Leo</option><option>Virgo</option>
+            <option>Libra</option><option>Scorpio</option><option>Sagittarius</option>
+            <option>Capricorn</option><option>Aquarius</option><option>Pisces</option>
+          </select>
+        </label>
+        <label>Notes:<br/><textarea id="c-notes" rows="3"></textarea></label>
+        <button type="submit">Save Client</button>
+        <p id="client-msg" class="msg"></p>
+      </form>
+    </section>
+
+    <!-- Consultations List -->
+    <section id="consultations" style="display:none;">
+      <h2>All Consultations</h2>
+      <table id="consult-table">
+        <thead>
+          <tr>
+            <th>Client</th>
+            <th>Date</th>
+            <th>Type</th>
+            <th>Summary</th>
+            <th>Fee (₹)</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="consult-tbody"></tbody>
+      </table>
+      <p id="no-consults" style="display:none;">No consultations found.</p>
+    </section>
+
+    <!-- Add Consultation -->
+    <section id="add-consultation" style="display:none;">
+      <h2>Add Consultation</h2>
+      <form id="consult-form">
+        <label>Client:<br/>
+          <select id="co-client" required>
+            <option value="">-- Select Client --</option>
+          </select>
+        </label>
+        <label>Date:<br/><input type="date" id="co-date" required /></label>
+        <label>Type:<br/>
+          <select id="co-type">
+            <option>Kundali Reading</option>
+            <option>Vastu Consultation</option>
+            <option>Marriage Compatibility</option>
+            <option>Career Guidance</option>
+            <option>Health Prediction</option>
+            <option>General</option>
+          </select>
+        </label>
+        <label>Summary:<br/><textarea id="co-summary" rows="4"></textarea></label>
+        <label>Fee (₹):<br/><input type="number" id="co-fee" min="0" /></label>
+        <button type="submit">Save Consultation</button>
+        <p id="consult-msg" class="msg"></p>
+      </form>
+    </section>
+
+  </main>
+
+  <!-- Edit Client Modal -->
+  <div id="edit-modal" class="modal" style="display:none;">
+    <div class="modal-box">
+      <h3>Edit Client</h3>
+      <form id="edit-form">
+        <input type="hidden" id="e-id" />
+        <label>Name:<br/><input type="text" id="e-name" required /></label>
+        <label>Date of Birth:<br/><input type="date" id="e-dob" /></label>
+        <label>Phone:<br/><input type="tel" id="e-phone" /></label>
+        <label>Zodiac Sign:<br/>
+          <select id="e-zodiac">
+            <option value="">-- Select --</option>
+            <option>Aries</option><option>Taurus</option><option>Gemini</option>
+            <option>Cancer</option><option>Leo</option><option>Virgo</option>
+            <option>Libra</option><option>Scorpio</option><option>Sagittarius</option>
+            <option>Capricorn</option><option>Aquarius</option><option>Pisces</option>
+          </select>
+        </label>
+        <label>Notes:<br/><textarea id="e-notes" rows="3"></textarea></label>
+        <div style="display:flex;gap:10px;margin-top:10px;">
+          <button type="submit">Update</button>
+          <button type="button" onclick="closeModal()">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
